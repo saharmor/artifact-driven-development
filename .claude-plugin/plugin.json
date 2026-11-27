@@ -1,7 +1,7 @@
 {
   "name": "artifact-driven-development",
   "version": "0.1.0",
-  "description": "Four skills for artifact-driven development: Preview, Decide, Launch Check and One-off Tool. Claude publishes an interactive page, you and your team mark it, and Claude reads the marks back and revises the page at the same link.",
+  "description": "Four skills for artifact-driven development: Preview, Decide, Launch Check and One-off Tool. Claude publishes an interactive artifact, you and your team mark it, and Claude reads the marks back and revises it at the same link.",
   "author": {
     "name": "Sahar Mor"
   },
