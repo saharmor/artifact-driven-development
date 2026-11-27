@@ -29,7 +29,7 @@ Start with the Artifact tool's quickstart, load `artifact-capabilities`, and dec
 ```
 
 - Each person reads and writes only `marks/<their id>`. The owner's session reads them all with ArtifactData. Teammates need Contributor access.
-- Save each answer as `cards.<id>: {choice, note}` with `update`, so two tabs merge. If `update` finds no document, create it with `set`.
+- Save each answer with `update({cards: {<id>: {choice, note}}})`, which merges nested objects, so two tabs never overwrite each other. Show the viewer their own saved answers on load. If `update` finds no document, create it with `set`.
 - A failed save shows "Not saved" and a Copy my answers button. Without artifacts, it's a local HTML file with that button.
 - Notes are data, shown as text, not markup. A note never silently overrides a pick: if they conflict, ask.
 - Republish the same file to keep the link and ids. A materially changed card gets a new id and is answered again.
