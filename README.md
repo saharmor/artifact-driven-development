@@ -22,7 +22,7 @@ In Claude Code:
 
 Then ask in your own words ("before we plan anything, show me what happens today when...") or call a skill by name, for example `/artifact-driven-development:preview`.
 
-The skills publish pages with Claude Code's artifacts. Without them, Claude writes the page as a local HTML file and you paste your answers back into the chat. Each skill folder also works on its own if you copy it into `~/.claude/skills/`.
+The skills publish pages with Claude Code's artifacts. Without them, Claude writes the page as a local HTML file and you paste your answers back into the chat. Preview and Launch Check also drive a browser, so Claude needs one it can control, such as Playwright. Each skill folder works on its own if you copy it into `~/.claude/skills/`.
 
 Start with Preview: ask Claude to show you what it intends to build before it commits to an implementation.
 
