@@ -1,0 +1,31 @@
+{
+  "name": "artifact-driven-development",
+  "owner": {
+    "name": "Sahar Mor"
+  },
+  "metadata": {
+    "description": "Claude Code skills for building software through artifacts: Preview, Decide, Launch Check and One-off Tool."
+  },
+  "plugins": [
+    {
+      "name": "artifact-driven-development",
+      "source": "./",
+      "description": "Four skills for artifact-driven development: Preview, Decide, Launch Check and One-off Tool. Claude publishes an interactive page, you and your team mark it, and Claude reads the marks back and revises the page at the same link.",
+      "author": {
+        "name": "Sahar Mor"
+      },
+      "homepage": "https://www.aitidbits.ai/p/artifact-driven-development",
+      "repository": "https://github.com/saharmor/artifact-driven-development",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": [
+        "artifacts",
+        "planning",
+        "decisions",
+        "prototyping",
+        "launch",
+        "labeling"
+      ]
+    }
+  ]
+}
