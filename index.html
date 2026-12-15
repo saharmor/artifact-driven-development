@@ -6,6 +6,9 @@
 <title>Artifact-Driven Development</title>
 <meta name="description" content="A way to plan, review and ship software with a coding agent. The agent publishes an artifact, a small web page it builds for one task, and builds from what you and your teammates mark on it.">
 <link rel="canonical" href="https://artifactdriven.dev/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://artifactdriven.dev/">
 <meta property="og:title" content="Artifact-Driven Development">
@@ -15,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@theaievangelist">
-<meta name="claude:search" content="A one-page site that explains artifact-driven development, a method for building software with coding agents. It has a left contents rail, a one-line list of section links and a narrow reading column in a quiet docs style. Visitors try a simulated review loop, watch a short recording of a real session, see a diagram of the four patterns, compare two form options, replay a missed click and label events, then copy the install commands for the four Claude Code skills.">
+<meta name="claude:search" content="A one-page site that explains artifact-driven development, a method for building software with coding agents. It has a left contents rail, a one-line list of section links and a narrow reading column in a quiet docs style. Visitors try a simulated review loop, watch short recordings of a real session, of two form options and of a missed click, see a diagram of the four patterns and label events, then copy the install commands for the four Claude Code skills.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&display=swap" rel="stylesheet">
 <style>
@@ -78,6 +81,17 @@ li::marker{color:#A3A39C}
 .phone-only{display:none}
 .vid{position:relative}
 .fig video{aspect-ratio:1100/652;object-fit:cover}
+.fig video[data-auto]{cursor:pointer}
+/* the three steps double as the recording's chapters */
+.step{border:0;background:none;padding:0;text-align:left;font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;transition:color .2s}
+.step[aria-current="false"]{color:#A3A39C}
+.step[aria-current="step"]{color:var(--strong)}
+/* two prototypes side by side, one at a time on a phone */
+.ab-tabs{display:none}
+.ab-crop{overflow:hidden;border:1px solid var(--rule);border-radius:10px;background:var(--surface)}
+.fig .ab-crop video{aspect-ratio:1236/570;border:0;border-radius:0;transition:transform .25s ease}
+.fig-narrow{max-width:340px;margin-left:auto;margin-right:auto}
+.fig.fig-narrow video{aspect-ratio:940/982}
 .vid-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 4px rgba(255,255,255,.7)}
 
 /* prompt and command blocks */
@@ -131,32 +145,10 @@ fieldset{border:0;margin-top:18px;padding-top:14px;border-top:1px solid var(--ru
 .ruled .call.cut{color:var(--mark)}
 .ruled dt a{text-decoration-color:#BDBDB6}
 
-/* demo 2: two form options */
+/* demo 2 tabs, phone only */
 .tabs{display:flex;gap:20px;border-bottom:1px solid var(--rule);margin-bottom:14px}
 .tabs button{border:0;background:none;padding:6px 0 8px;font-size:13px;font-weight:500;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
 .tabs button[aria-selected="true"]{color:var(--strong);border-bottom-color:var(--strong)}
-.pasted{font:400 12.5px/20px var(--mono);color:var(--strong);background:var(--tint);border-radius:6px;padding:6px 10px;overflow-wrap:anywhere}
-.event{border:1px solid var(--rule);border-radius:8px;padding:10px 12px;margin-top:10px;display:grid;grid-template-columns:86px minmax(0,1fr);gap:2px 12px;font-size:13px;line-height:20px}
-.event dt{color:var(--muted)}
-.event dd{color:var(--strong)}
-.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin-top:10px}
-.count{margin-top:14px;font-size:13px;color:var(--strong)}
-.count b{font-weight:550;font-variant-numeric:tabular-nums}
-
-/* demo 3: the missed click */
-.stage{position:relative}
-.slot{height:0;overflow:hidden;transition:height .22s ease}
-.slot.loaded{height:66px}
-.slot .event{margin-top:8px;grid-template-columns:1fr}
-.cities{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.city{border:1px solid #D4D4CE;border-radius:6px;padding:5px 11px;font-size:13px;line-height:20px;color:var(--strong);background:var(--surface)}
-.fake-btn{display:inline-block;margin-top:14px;border-radius:6px;padding:6px 12px;font-size:13px;line-height:20px;font-weight:500;background:var(--strong);color:#fff}
-.err{color:var(--strong);font-weight:550;font-size:13px;margin-top:8px;min-height:20px}
-.pointer{position:absolute;left:0;top:0;width:16px;height:22px;pointer-events:none}
-.ring{position:absolute;left:0;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;border:2px solid var(--strong);border-radius:50%;opacity:0;pointer-events:none}
-.ring.go{animation:ring .5s ease-out}
-@keyframes ring{from{opacity:.9;transform:scale(.3)}to{opacity:0;transform:scale(1.5)}}
-.stage-foot{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)}
 
 /* demo 4: blind labels */
 .card-text{color:var(--strong);font-size:15px;line-height:24px}
@@ -182,6 +174,9 @@ footer{color:var(--muted);font-size:13px;line-height:20px;border-top:1px solid v
   section{scroll-margin-top:76px}
   h2{font-size:16px;line-height:24px;font-weight:600}
   .fig-scroll img{min-width:620px}
+  .ab-tabs{display:flex}
+  .fig .ab-crop video{width:200%;max-width:none;aspect-ratio:1236/570}
+  .ab[data-side="b"] .ab-crop video{transform:translateX(-50%)}
   .phone-only{display:inline}
   .when>div{grid-template-columns:112px minmax(0,1fr);gap:4px 12px}
   .ruled>div{grid-template-columns:1fr}
@@ -189,7 +184,7 @@ footer{color:var(--muted);font-size:13px;line-height:20px;border-top:1px solid v
   .fields{grid-template-columns:1fr}
   .btn,.rail-toggle,input[type="text"]{min-height:40px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.slot{transition:none}.ring.go{animation:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.step,.fig .ab-crop video{transition:none}}
 </style>
 </head>
 <body>
@@ -198,7 +193,7 @@ footer{color:var(--muted);font-size:13px;line-height:20px;border-top:1px solid v
 <aside class="rail" id="rail">
   <div class="rail-bar">
     <a class="wordmark" href="#overview" aria-label="Artifact-Driven Development, top of page">
-      <svg width="52" height="30" viewBox="0 0 52 30" role="img" aria-hidden="true"><text x="0" y="19" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="600" letter-spacing="-1.1" fill="#171716">add</text><path d="M37 29l4.5-6 4.5 6" fill="none" stroke="#C4361F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg width="56" height="20" viewBox="0 0 56 20" role="img" aria-hidden="true"><path d="M2 5 8 11 2 17" fill="none" stroke="#C4361F" stroke-width="3"/><text x="12" y="17" font-family="ui-monospace,SF Mono,SFMono-Regular,Menlo,Consolas,monospace" font-size="21" font-weight="700" fill="#171716">add</text></svg>
     </a>
     <button class="rail-toggle" id="rail-toggle" type="button" aria-expanded="false" aria-controls="contents">Contents</button>
   </div>
@@ -224,7 +219,8 @@ footer{color:var(--muted);font-size:13px;line-height:20px;border-top:1px solid v
 <section id="overview">
   <h1>Artifact-Driven Development</h1>
   <p class="byline">By Sahar Mor, from <a href="https://www.aitidbits.ai/p/artifact-driven-development">the AI Tidbits post</a></p>
-  <p class="lead">A way to plan, review and ship software with a coding agent. Instead of writing a long plan in the terminal, the agent publishes an <strong>artifact</strong>: a small web page it builds for one task. In Claude Code, which every example here uses, it lives at a claude.ai link you can share. You and your teammates click your choices and type notes on that page. The agent reads them from the page, revises it at the same link, and builds from what you agreed.</p>
+  <p class="lead">Coding agents write plans faster than you can read them. Artifact-Driven Development has the agent show you its plan as a page you click instead of text you scroll. Over three months, Claude Code made 120 of these pages for me. When I see its options rendered instead of described in a chat window, I overrule its recommendations more than half the time.</p>
+  <p>The page is an <strong>artifact</strong>: a small web page the agent builds for one task. In Claude Code, which every example here uses, it lives at a claude.ai link you can share. You and your teammates mark it, and the agent reads your answers, revises the page at the same link and builds what you agreed.</p>
   <nav class="toc" aria-label="On this page"><a href="#loop">The loop</a> &middot; <a href="#compare">Why</a> &middot; <a href="#preview">Preview</a> &middot; <a href="#decide">Decide</a> &middot; <a href="#launch-check">Launch Check</a> &middot; <a href="#one-off-tool">One-off Tool</a> &middot; <a href="#start">Start</a></nav>
   <p>Try a decision I faced at <a href="https://bondcommunity.ai/">Bond</a>, my AI events community. When an organizer pastes an event link into our submission form, should the form fill in the details?</p>
 
@@ -266,30 +262,23 @@ footer{color:var(--muted);font-size:13px;line-height:20px;border-top:1px solid v
 
 <section id="loop">
   <h2>The review loop</h2>
-  <ol>
-    <li>Claude publishes an artifact.</li>
-    <li>You and your team mark it: click choices, type notes, save.</li>
-    <li>Claude reads your decisions and revises it at the same URL.</li>
+  <ol id="loop-steps">
+    <li><button type="button" class="step" data-t="3.3">Claude publishes an artifact.</button></li>
+    <li><button type="button" class="step" data-t="7.8">You and your team mark it: click choices, type notes, save.</button></li>
+    <li><button type="button" class="step" data-t="15.4">Claude reads your decisions and revises it at the same URL.</button></li>
   </ol>
   <p>Repeat until you are ready to move forward.</p>
   <figure class="fig">
-    <div class="vid"><video id="loop-video" muted playsinline preload="none" poster="loop-poster.jpg" width="1100" height="652" aria-label="Recording of Claude Code beside an artifact. One open decision is answered with a note and saved, Claude reads the answer from the page, and the same link shows the revised plan."><source src="loop.mp4" type="video/mp4"><source src="loop.webm" type="video/webm"></video><button class="btn vid-play" type="button" id="loop-play">Play the recording</button></div>
-    <figcaption>A recording of the loop, 22 seconds, no sound. Claude Code is on the left and the artifact is on the right. I answer one open decision with a note and save it. Claude reads my answer from the page and republishes the plan at the same link.</figcaption>
+    <div class="vid"><video id="loop-video" data-auto muted loop playsinline preload="metadata" poster="loop-poster.jpg" width="1100" height="652" aria-label="Recording of Claude Code beside an artifact. One open decision is answered with a note and saved, Claude reads the answer from the page, and the same link shows the revised plan."><source src="loop.mp4" type="video/mp4"><source src="loop.webm" type="video/webm"></video><button class="btn vid-play" type="button" id="loop-play">Play the recording</button></div>
+    <figcaption>The same loop for real, 22 seconds, no sound. Claude Code is on the left and the artifact is on the right. I answer one open decision with a note and save it. Claude reads my answer from the page and republishes the plan at the same link.</figcaption>
   </figure>
   <p>The artifact stores what you click and type. When you are done, you tell Claude in the session, and it reads your answers from the page.</p>
-  <p>Three habits make the loop fast.</p>
-  <ul>
-    <li><strong>Comment only on what bothers you.</strong> Some artifacts have nothing to click, such as a written plan or a report. For those I screenshot the parts I question, paste them into Claude Code with a short note, and approve the rest in one line.</li>
-    <li><strong>Quote and dictate.</strong> I dictate my feedback by voice (<a href="https://wisprflow.ai">Wispr Flow</a>) into the artifact's note fields or the Claude Code session that made it. To answer one specific recommendation, I start my reply by quoting it with <code>&gt;</code>.</li>
-    <li><strong>Bring your teammates in.</strong> A colleague sends me an artifact from their own Claude session. I answer yes, no or "you decide" and leave notes where needed. It usually takes two minutes. Their Claude reads my answers from the artifact and keeps working. Giving a teammate that much context used to mean mockups, a recorded walkthrough or a call.</li>
-  </ul>
-  <div class="block"><div class="block-head"><span>The one-line approval from the first habit</span><button class="copy" type="button" data-copy="approve">Copy</button></div><pre id="approve">I'm happy with everything else in the artifact. Only address my comments I left in the artifact and in this chat and proceed.</pre></div>
 </section>
 
 <section id="compare">
   <h2>Why artifacts</h2>
-  <p>Claude Code writes plans faster than I can read them. Neither Markdown nor the terminal was designed for what I need to do with a plan: weigh options, make decisions and align with my team. So I started asking Claude to present its plans as interactive pages instead.</p>
-  <p>Over three months, Claude Code generated 120 artifacts for me. When I see Claude's options rendered instead of described in a chat window, I overrule its recommendations more than half the time.</p>
+  <p>Neither Markdown nor the terminal was designed for what I need to do with a plan: weigh options, make decisions and align with my team. So I started asking Claude to present its plans as interactive pages instead.</p>
+  <p>It also changed how I work with teammates. A colleague sends me an artifact from their own Claude session. I answer yes, no or "you decide" and leave notes where needed, usually in about two minutes. Their Claude reads my answers from the page and keeps working. Giving a teammate that much context used to mean mockups, a recorded walkthrough or a call.</p>
   <p>The name follows two established methods. In test-driven development you write a failing test first, and in spec-driven development you write a Markdown spec first. Here the agent builds an interactive page first, and people and agents mark it and revise it before any code is written.</p>
 </section>
 
@@ -312,36 +301,22 @@ footer{color:var(--muted);font-size:13px;line-height:20px;border-top:1px solid v
 <section id="preview">
   <h2>Preview</h2>
   <p class="def">A preview artifact shows a proposed change as rendered screens or short videos before it is built, so you and Claude picture the same thing.</p>
-  <p>Before this feature, a Partiful submission went to a manual queue. I added the event myself and emailed the organizer once it was listed. Claude recorded that flow, built two temporary prototypes and published a video of each in one artifact.</p>
+  <p>Claude recorded what happens today when an organizer pastes a Partiful link, built two temporary prototypes and published a video of each in one artifact.</p>
 
-  <figure class="doc" id="demo-preview">
-    <div class="doc-head"><span class="doc-title">Two ways to handle a pasted link</span><span class="doc-path">bond / submission-plan</span></div>
-    <div class="doc-body">
-      <p class="sim">Simulated with a made-up event. The real artifact showed a video of each option.</p>
-      <div class="tabs" role="tablist" aria-label="Option">
-        <button type="button" role="tab" id="tab-a" aria-selected="true" aria-controls="opt-a">A. Read the link, 0 to type</button>
-        <button type="button" role="tab" id="tab-b" aria-selected="false" aria-controls="opt-b">B. Enter manually, 6 to type</button>
+  <figure class="fig" id="rec-preview">
+    <div class="ab" id="ab" data-side="a">
+      <div class="tabs ab-tabs" role="tablist" aria-label="Option">
+        <button type="button" role="tab" id="tab-a" aria-selected="true">A. Read the link, 2 to type</button>
+        <button type="button" role="tab" id="tab-b" aria-selected="false">B. Enter manually, 6 to type</button>
       </div>
-      <div class="pasted">partiful.com/e/lantern-hack-night</div>
-      <div id="opt-a" role="tabpanel" aria-labelledby="tab-a">
-        <dl class="event"><dt>Event</dt><dd>Lantern Hack Night</dd><dt>Date</dt><dd>Thursday, March 12</dd><dt>Start</dt><dd>6:30 PM</dd><dt>End</dt><dd>9:30 PM</dd><dt>Time zone</dt><dd>Pacific Time</dd><dt>Place</dt><dd>Pier 9, San Francisco</dd></dl>
-      </div>
-      <div id="opt-b" role="tabpanel" aria-labelledby="tab-b" hidden>
-        <div class="fields">
-          <div><label class="small" for="f1">Event name</label><input type="text" id="f1" autocomplete="off"></div>
-          <div><label class="small" for="f2">Date</label><input type="text" id="f2" autocomplete="off"></div>
-          <div><label class="small" for="f3">Start time</label><input type="text" id="f3" autocomplete="off"></div>
-          <div><label class="small" for="f4">End time</label><input type="text" id="f4" autocomplete="off"></div>
-          <div><label class="small" for="f5">Time zone</label><input type="text" id="f5" autocomplete="off"></div>
-          <div><label class="small" for="f6">Place</label><input type="text" id="f6" autocomplete="off"></div>
-        </div>
-      </div>
+      <div class="ab-crop"><video id="ab-video" data-auto muted loop playsinline preload="metadata" poster="compare-poster.jpg" width="1236" height="570" aria-label="Recording of the two prototypes side by side. In A the form reads the pasted link and the organizer types 2 of 7 details. In B the organizer types 6 of 7."><source src="compare.mp4" type="video/mp4"></video></div>
     </div>
+    <figcaption>Both prototypes recorded side by side with a fictional event, 23 seconds, no sound.</figcaption>
   </figure>
 
   <p>Claude recommended B because it works across platforms without depending on how their pages are built. In a written plan, B is one line that sounds safe: "the organizer enters the event details." On video, an organizer was retyping six details already shown on the page they had just pasted. I overruled it in one dictated reply.</p>
   <div class="block"><div class="block-head"><span>My reply</span></div><pre>going with A. nobody should retype what's already on the page they just pasted. keep B as the fallback for links we can't read</pre></div>
-  <p>Ask the agent to put a number on each option. Here it was how many details the organizer types. A preview does not have to be a video. I also used static mockups to compare preview card designs, including their mobile and error states.</p>
+  <p>Ask the agent to put a number on each option, here how many details the organizer types. A preview can also be static mockups, which I used to compare preview card designs, including their mobile and error states.</p>
   <div class="block"><div class="block-head"><span>The prompt that started it</span><button class="copy" type="button" data-copy="p-preview">Copy</button></div><pre id="p-preview">before we plan anything, record a video showing me what happens today when an organizer pastes a partiful link into our submission form. then, generate a couple of ways we could handle it and generate a video for each so i can choose. in each caption tell me how many details the organizer has to type</pre></div>
   <p class="more"><a href="https://claude.ai/artifact/TYcHEaY1KZCaPv1GMapnxK#options">Both options in the real artifact</a>, with a fictional event</p>
 </section>
@@ -355,9 +330,7 @@ footer{color:var(--muted);font-size:13px;line-height:20px;border-top:1px solid v
     <div><dt>Shortened links</dt><dd>Refuse them, to reduce duplicate submissions.</dd></div>
     <div><dt>A safeguard</dt><dd>The reviewers wanted to add it.</dd><dd class="call cut">My decision: cut it. "This is premature optimization for an issue we never encountered before."</dd></div>
   </dl>
-  <p>I approved the open recommendations in one reply. D1 to D6 are the labels on the decision cards.</p>
-  <div class="block"><div class="block-head"><span>My reply</span></div><pre>Agree with all your recommendations for D1–D6. Update the plan in the artifact to reflect these decisions. For the items we're deferring, let's document them and revisit them if they become relevant.</pre></div>
-  <p>About a week after my first request, organizers could submit any public event link.</p>
+  <div class="block"><div class="block-head"><span>My reply, approving the open recommendations at once</span></div><pre>Agree with all your recommendations for D1–D6. Update the plan in the artifact to reflect these decisions. For the items we're deferring, let's document them and revisit them if they become relevant.</pre></div>
   <p>You do not need to review every decision the agent makes. Ask Claude to separate the ones it can make on its own from the ones that need you.</p>
   <div class="block"><div class="block-head"><span>The prompt that started it</span><button class="copy" type="button" data-copy="p-decide">Copy</button></div><pre id="p-decide">Now, I actually want you to create an artifact with the plan for this and collaborate with Codex Sol 6.2 (High effort) to make sure that our plan is airtight (because this is the first time we're doing such a big change with the non-Luma events).</pre></div>
   <p class="more"><a href="https://claude.ai/artifact/TYcHEaY1KZCaPv1GMapnxK#decisions">The decision cards for this feature</a></p>
@@ -366,29 +339,15 @@ footer{color:var(--muted);font-size:13px;line-height:20px;border-top:1px solid v
 <section id="launch-check">
   <h2>Launch Check</h2>
   <p class="def">A launch artifact lists every change your users or team will notice, from interface updates to email copy and operational changes, with how each was verified and what was left unchecked.</p>
-  <p>Before shipping a feature people will use, I like to add simulated users to our automated tests. For this form, Claude launched five independent coding agents (I used Codex). Each played a different first-time organizer in its own browser and attempted four submissions. Their findings went into the launch artifact.</p>
-  <p>One agent, playing an impatient organizer, pasted a Partiful link and clicked New York at once.</p>
+  <p>Before shipping a feature people will use, I like to add simulated users to our automated tests. For this form, Claude launched five independent coding agents (I used Codex). Each played a different first-time organizer in its own browser and attempted four submissions. Their findings went into the launch artifact. One agent, playing an impatient organizer, pasted a Partiful link and clicked New York at once.</p>
 
-  <figure class="doc" id="demo-launch">
-    <div class="doc-head"><span class="doc-title">A simulated organizer, the impatient one</span><span class="doc-path">bond / submission-plan</span></div>
-    <div class="doc-body">
-      <p class="sim">A redrawn replay with a made-up event.</p>
-      <div class="stage" id="stage" aria-hidden="true">
-        <div class="pasted">partiful.com/e/lantern-hack-night</div>
-        <div class="slot" id="slot"><dl class="event"><dd>Lantern Hack Night, Thursday, March 12, Pier 9</dd></dl></div>
-        <p class="small" style="font-size:12px;color:var(--muted);margin-top:12px">City</p>
-        <div class="cities"><span class="city">San Francisco</span><span class="city" id="ny">New York</span><span class="city">London</span></div>
-        <span class="fake-btn">Continue</span>
-        <p class="err" id="err"></p>
-        <svg class="pointer" id="pointer" viewBox="0 0 16 22"><path d="M1 1v16l4.2-3.6 2.7 6.4 2.6-1.1-2.7-6.3H14z" fill="#171716" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg>
-        <span class="ring" id="ring"></span>
-      </div>
-      <div class="stage-foot row"><button class="btn quiet" type="button" id="replay">Play what happened</button><span class="more" id="replay-note" role="status">The pointer is on New York and the preview has not loaded yet.</span></div>
-    </div>
+  <figure class="fig fig-narrow" id="rec-launch">
+    <video id="shift-video" data-auto muted loop playsinline preload="metadata" poster="shift-poster.jpg" width="940" height="982" aria-label="Recording of the submission form. A Partiful link is pasted and New York is pressed. The preview card loads, the cities drop, the click lands on nothing and the form answers Please select a city."><source src="shift.mp4" type="video/mp4"></video>
+    <figcaption>The missed click on the form, with a fictional event, 7 seconds, no sound.</figcaption>
   </figure>
 
   <p>The preview card loaded, the cities moved down, and the click landed on nothing. The organizer got "Please select a city" and quit.</p>
-  <p>Our automated tests had hit the same shift days earlier. Claude had worked around it by making the tests wait for the card to load. The tests passed and the form stayed broken. A passing test says the code does what we specified. It does not say we specified the right thing. I fixed the layout shift and added a regression test.</p>
+  <p>Our automated tests had hit the same shift days earlier. Claude had worked around it by making the tests wait for the card to load. The tests passed and the form stayed broken. A passing test says the code does what we specified. It does not say we specified the right thing. I fixed the layout shift and added a regression test. About a week after my first request, organizers could submit any public event link.</p>
   <div class="block"><div class="block-head"><span>The prompt that started it</span><button class="copy" type="button" data-copy="p-launch">Copy</button></div><pre id="p-launch">before we merge, launch five independent codex agents (sol 6.2 high effort), each simulating a different type of first-time event organizer. have them go through the submission flow and report any friction, unexpected behavior, or bugs they encounter.
 
 create an artifact showing what will change for event organizers and in my day-to-day operations. include screenshots where relevant, explain how each change was verified, summarize the simulated users' findings, and flag anything you haven't checked.</pre></div>
@@ -430,7 +389,7 @@ create an artifact showing what will change for event organizers and in my day-t
     <li><strong>A second agent is optional.</strong> I use Codex for plan reviews and simulated users. The patterns work without it.</li>
     <li><strong>Private pages:</strong> for an artifact I want to restrict, I ask Claude to add a passphrase and share it only with the people who should open the page. For a public one I replace sensitive details with fictional data, as in the examples here.</li>
   </ul>
-  <p>Publishing an artifact uses output tokens, and a styled page uses more of them than the same content as terminal text.</p>
+  <p><strong>When not to use one.</strong> A page uses more output tokens than the same content as terminal text. Skip it when the answer fits in a line. It pays off when there are options to weigh, people to align, or something to see rather than read.</p>
 
   <p class="sub">Three steps</p>
   <ol class="steps">
@@ -439,12 +398,12 @@ create an artifact showing what will change for event organizers and in my day-t
 /plugin install artifact-driven-development@artifact-driven-development</pre></div></li>
     <li><strong>Ask for a preview.</strong> Open a repo with a web app and paste this prompt, changed to fit your feature. If you skipped the install, add "publish it as an artifact".
       <div class="block"><div class="block-head"><span>First prompt</span><button class="copy" type="button" data-copy="p-first">Copy</button></div><pre id="p-first">before we plan anything, record a video of what happens today when a new user signs up. then build a couple of ways to make it shorter, with a video each. in each caption tell me how many fields they fill in</pre></div></li>
-    <li><strong>Answer on the page.</strong> Claude gives you a link. Open it, choose, leave notes where you disagree, and tell Claude to read your answers and continue.</li>
+    <li><strong>Answer on the page.</strong> Claude gives you a link. Open it, choose, and leave notes only where you disagree. Then tell Claude to read your answers and approve the rest in one line. If a page has nothing to click, such as a written report, screenshot the parts you question and paste them into Claude Code with a short note.
+      <div class="block"><div class="block-head"><span>The one-line approval</span><button class="copy" type="button" data-copy="approve">Copy</button></div><pre id="approve">I'm happy with everything else in the artifact. Only address my comments I left in the artifact and in this chat and proceed.</pre></div></li>
   </ol>
-  <p>Nothing with a screen to preview? Start with Decide: ask Claude for your plan as an artifact with its open questions. In the example above, most of the decisions had nothing to do with the interface. You can also call a skill by name, such as <code>/artifact-driven-development:decide</code>.</p>
+  <p>Nothing with a screen to preview? Start with Decide: ask Claude for your plan as an artifact with its open questions. You can also call a skill by name, such as <code>/artifact-driven-development:decide</code>.</p>
 
-  <p class="sub">Other coding agents</p>
-  <p>Every step on this page is for Claude Code, and the skills are packaged for it. The method extends to other agents that can publish a shareable interface and read feedback from it, such as <a href="https://chatgpt.com/features/sites/">ChatGPT Sites</a> with Codex, Cursor's <a href="https://cursor.com/docs/cloud-agent/apps">Cloud Agent Apps</a>, Google Antigravity's <a href="https://antigravity.google/docs/artifacts">Artifacts</a> or <a href="https://gemini.google/overview/canvas/">Gemini Canvas</a>. This page has no steps for them.</p>
+  <p>The steps here are for Claude Code. The method works with any agent that can publish a page and read your answers back.</p>
 </section>
 
 <section id="sources">
@@ -481,10 +440,25 @@ create an artifact showing what will change for event organizers and in my day-t
   })});
 
   /* the recording */
-  $('loop-play').addEventListener('click',function(){var v=$('loop-video');v.controls=true;this.hidden=true;try{var p=v.play();if(p&&p.catch)p.catch(function(){})}catch(e){}});
+  /* recordings play while they are on screen. A click holds one, another click lets it go. */
+  var lv=$('loop-video'),lp=$('loop-play'),vids=[].slice.call(document.querySelectorAll('video[data-auto]'));
+  function go(v){try{var p=v.play();if(p&&p.catch)p.catch(function(){v.controls=true})}catch(e){v.controls=true}}
+  lp.addEventListener('click',function(){lv.controls=true;lp.hidden=true;go(lv)});
+  lv.addEventListener('playing',function(){lp.hidden=true});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target.querySelector('video')||e.target;if(e.isIntersecting){if(!v.hasAttribute('data-held'))go(v)}else{v.pause()}})},{threshold:0.6});
+    vids.forEach(function(v){io.observe(v.closest('.ab-crop')||v);v.addEventListener('click',function(){if(v.controls)return;if(v.paused){v.removeAttribute('data-held');go(v)}else{v.setAttribute('data-held','');v.pause()}})});
+  }else{
+    vids.forEach(function(v){if(v!==lv)v.controls=true});
+  }
+
+  /* the three steps follow the recording, and a click on one jumps to it */
+  var steps=[].slice.call(document.querySelectorAll('#loop-steps .step')),T=steps.map(function(s){return parseFloat(s.getAttribute('data-t'))});
+  function stepAt(x){return x<T[0]?2:x<T[1]?0:x<T[2]?1:2}
+  lv.addEventListener('timeupdate',function(){var k=stepAt(lv.currentTime);steps.forEach(function(s,i){s.setAttribute('aria-current',i===k?'step':'false')})});
+  steps.forEach(function(s,i){s.addEventListener('click',function(){lv.removeAttribute('data-held');try{lv.currentTime=T[i]}catch(e){}lp.hidden=true;go(lv)})});
 
   /* demo 1: mark, read back, revise */
-  var DRAFT='Organizers type in the event details by hand.';
   var OUT={read:{label:'Read the details from the link',text:'The form reads the event details from the link. Organizers type only what is missing.'},
            manual:{label:'Keep manual entry',text:'Organizers type in the event details by hand, for every link.'}};
   var form=$('mark-form'),save=$('save-mark'),reason=$('reason'),rev=1;
@@ -494,8 +468,8 @@ create an artifact showing what will change for event organizers and in my day-t
   form.addEventListener('submit',function(e){e.preventDefault();if(!picked()){$('mark-hint').textContent='Choose one of the two answers first.';return}showMark();form.hidden=true;$('revised').hidden=true;$('marked').hidden=false;$('revise').focus()});
   $('revise').addEventListener('click',function(){
     var p=picked();rev+=1;$('rev').textContent='revision '+rev;
-    var t=$('plan-text');t.firstChild.textContent=OUT[p].text;t.classList.add('revised');
-    $('plan-old').textContent=DRAFT;$('plan-old').hidden=true;$('toggle-old').textContent='Show previous wording';$('toggle-old').setAttribute('aria-expanded','false');
+    var t=$('plan-text');$('plan-old').textContent=t.firstChild.textContent;t.firstChild.textContent=OUT[p].text;t.classList.add('revised');
+    $('plan-old').hidden=true;$('toggle-old').textContent='Show previous wording';$('toggle-old').setAttribute('aria-expanded','false');
     $('plan-rec').hidden=true;
     $('readback').textContent='Claude read your decision from the page and republished the plan at the same link.';
     $('marked').hidden=true;$('revised').hidden=false;
@@ -503,25 +477,10 @@ create an artifact showing what will change for event organizers and in my day-t
   $('toggle-old').addEventListener('click',function(){var o=$('plan-old');o.hidden=!o.hidden;this.textContent=o.hidden?'Show previous wording':'Hide previous wording';this.setAttribute('aria-expanded',!o.hidden)});
   [].forEach.call(document.querySelectorAll('[data-edit]'),function(b){b.addEventListener('click',function(){$('marked').hidden=true;$('revised').hidden=true;form.hidden=false;reason.focus()})});
 
-  /* demo 2: option tabs */
+  /* Preview: on a phone the tabs show one half of the recording at a time */
   var ta=$('tab-a'),tb=$('tab-b');
-  function opt(a){ta.setAttribute('aria-selected',a);tb.setAttribute('aria-selected',!a);$('opt-a').hidden=!a;$('opt-b').hidden=a}
+  function opt(a){ta.setAttribute('aria-selected',a);tb.setAttribute('aria-selected',!a);$('ab').setAttribute('data-side',a?'a':'b')}
   ta.addEventListener('click',function(){opt(true)});tb.addEventListener('click',function(){opt(false)});
-
-  /* demo 3: the missed click */
-  var stage=$('stage'),slot=$('slot'),ptr=$('pointer'),ring=$('ring'),err=$('err'),replay=$('replay'),note=$('replay-note'),timers=[];
-  function place(){var s=stage.getBoundingClientRect(),n=$('ny').getBoundingClientRect();var x=n.left-s.left+n.width/2,y=n.top-s.top+n.height/2;ptr.style.transform='translate('+x+'px,'+y+'px)';ring.style.transform='';ring.style.left=x+'px';ring.style.top=y+'px'}
-  function reset(){timers.forEach(clearTimeout);timers=[];slot.style.transition='none';slot.classList.remove('loaded');err.textContent='';ring.classList.remove('go');void slot.offsetHeight;slot.style.transition='';place()}
-  function play(){
-    reset();replay.disabled=true;note.textContent='The preview card is loading.';
-    var d=reduce?0:1;
-    timers.push(setTimeout(function(){slot.classList.add('loaded')},350*d));
-    timers.push(setTimeout(function(){ring.classList.remove('go');void ring.offsetWidth;ring.classList.add('go');note.textContent='The click lands where New York was.'},750*d));
-    timers.push(setTimeout(function(){err.textContent='Please select a city';note.textContent='No city is selected, so Continue refuses.';replay.disabled=false;replay.textContent='Play it again'},1350*d));
-  }
-  replay.addEventListener('click',play);
-  place();window.addEventListener('resize',function(){if(!slot.classList.contains('loaded'))place()});
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(!slot.classList.contains('loaded'))place()});
 
   /* demo 4: blind labels */
   var EVENTS=['Lantern Hack Night: a 24-hour build sprint for teams of up to four, with prizes for the top three projects.','Applied Agents Summit: two days of talks and workshops for engineering leaders.','Founders Coffee: an informal morning meetup for AI founders.'];
