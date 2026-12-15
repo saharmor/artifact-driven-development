@@ -2,6 +2,8 @@
 
 Four Claude Code skills where Claude publishes an artifact for a feature, you and your team mark it, and Claude reads your marks back and revises it at the same link.
 
+See it in action, with a demo you can try, at [artifactdriven.dev](https://artifactdriven.dev).
+
 ## Install
 
 In Claude Code:
